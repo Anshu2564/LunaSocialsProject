@@ -263,6 +263,58 @@
     }
 }
 
+        .coffee-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.coffee-image img {
+    width: 100%;
+    display: block;
+}
+
+.steam {
+    position: absolute;
+    bottom: 15%;
+    width: 7px;
+    height: 35px;
+    border-radius: 50%;
+    border-left: 2px solid rgba(255, 255, 255, 0.65);
+    filter: blur(2px);
+    opacity: 0;
+    animation: steamRise 2.5s infinite ease-out;
+}
+
+.steam-one {
+    left: 42%;
+}
+
+.steam-two {
+    left: 50%;
+    animation-delay: 0.7s;
+}
+
+.steam-three {
+    left: 58%;
+    animation-delay: 1.4s;
+}
+
+@keyframes steamRise {
+    0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(-45px) scale(1.5);
+        opacity: 0;
+    }
+}
+        
     </style>
 </head>
 
@@ -388,6 +440,14 @@
             <a href="https://www.instagram.com" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
         </div>
     </section>
+
+    <div class="coffee-image">
+    <img src="images/coffee1.jpeg" alt="Coffee">
+
+    <span class="steam steam-one"></span>
+    <span class="steam steam-two"></span>
+    <span class="steam steam-three"></span>
+</div>
 
     <script>
 /* ===== SCROLL REVEAL JAVASCRIPT ===== */
