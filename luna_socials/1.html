@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luna Socials</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            background-color: bisque;
+        }
+
+        /* Stops the sticky header from covering section headings */
+        section { scroll-margin-top: 110px; }
+
+        /* ===== HEADER ===== */
+        header {
+            width: 100%;
+            background-color: rgb(46, 23, 4);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 20px 35px;
+            min-height: 110px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        #Name {
+            color: rgb(255, 255, 154);
+            font-size: clamp(30px, 5vw, 48px);
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 22px;
+            font-size: 22px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: rgb(233, 182, 141);
+            transform: scale(1.08);
+        }
+
+        /* ===== HOME ===== */
+        #home {
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 15px;
+            background: url("images/cafe5.jpeg") center / cover no-repeat;
+        }
+
+        .hero-text {
+            font-size: clamp(36px, 6vw, 80px);
+            font-weight: bolder;
+            color: black;
+            transition: 0.5s;
+        }
+
+        .hero-text:hover {
+            color: rgb(233, 182, 141);
+            transform: scale(1.05);
+            text-shadow: 3px 3px 10px rgb(128, 17, 17);
+        }
+
+        /* ===== MENU ===== */
+        .mhead {
+            text-align: center;
+            font-weight: bolder;
+            font-size: 60px;
+            font-family: 'Times New Roman', Times, serif;
+            color: rgb(101, 44, 0);
+            background-color: rgb(233, 182, 141);
+        }
+
+        .hbc {
+            font-size: 40px;
+            color: rgb(101, 44, 0);
+            background-color: rgb(233, 182, 141);
+            width: 100%;
+            padding: 0 4%;
+        }
+
+        h3.hbc { font-size: 47px; }
+
+        /* One row of cards (used by coffee, bites and sweets) */
+        .row {
+            background-color: rgb(169, 67, 9);
+            border: 5px solid rgb(101, 44, 0);
+            border-radius: 40px;
+            width: 90%;
+            margin: 4% auto;
+            padding: 25px 15px;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: bisque;
+            border: 2px solid rgb(101, 44, 0);
+            border-radius: 30px;
+            min-width: 0;
+            min-height: 300px;
+            overflow-wrap: break-word;
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: 0.5s;
+        }
+
+        .card:hover {
+            color: rgb(101, 44, 0);
+            transform: scale(1.05);
+        }
+
+        .card img {
+            height: 90px;
+            width: 100px;
+            object-fit: cover;
+            border-radius: 10%;
+        }
+
+        /* ===== ABOUT ===== */
+        #about {
+            text-align: center;
+            font-weight: bolder;
+            font-size: 20px;
+        }
+
+        .ac {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 20px 30px;
+        }
+
+        /* ===== FIND US ===== */
+        #find {
+            background-color: rgb(101, 44, 0);
+            color: rgb(255, 255, 154);
+            text-align: center;
+            padding: 15px;
+        }
+
+        .web {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            font-size: 30px;
+            padding-bottom: 15px;
+        }
+
+        .web a { color: rgb(255, 255, 154); }
+
+        .web a:hover { color: rgb(233, 182, 141); }
+
+        /* ===== HOVER IN AND OUT ===== */
+        /* transition on the normal state animates both directions */
+        nav a,
+        .hero-text,
+        .card,
+        .card img,
+        .web a {
+            transition: all 0.4s ease;
+        }
+
+        nav a, .web a { display: inline-block; }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .card:hover img { transform: scale(1.15) rotate(3deg); }
+
+        .web a:hover { transform: translateY(-6px) scale(1.2); }
+
+        /* ===== RESPONSIVE ===== */
+
+        /* Laptops and tablets: 2 cards per line */
+        @media (max-width: 1100px) {
+            .row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        /* Phones */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                min-height: 0;
+                padding: 12px 10px;
+                gap: 8px;
+            }
+
+            nav { justify-content: center; gap: 18px; font-size: 17px; }
+
+            section { scroll-margin-top: 110px; }
+
+            #home { height: 300px; }
+
+            .mhead { font-size: 40px; }
+
+            .hbc { font-size: 28px; }
+
+            h3.hbc { font-size: 30px; }
+
+            .row {
+                grid-template-columns: 1fr;
+                width: 92%;
+                border-radius: 25px;
+                padding: 15px 10px;
+                margin: 20px auto;
+            }
+
+            .card { min-height: 0; }
+
+            #about { font-size: 17px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div id="Name">☾LUNA_SOCIAL</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#about">About</a>
+            <a href="#find">Find Us</a>
+        </nav>
+    </header>
+
+    <!-- HOME -->
+    <section id="home">
+        <div class="hero-text">
+            COME FOR THE COFFEE.<br>
+            STAY FOR THE VIBE.
+        </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu">
+        <h1 class="mhead">MENU</h1>
+
+        <h3 class="hbc">☕COFFEE</h3>
+        <div class="row">
+            <div class="card">
+                <img src="images/espresso.jpg" alt="Espresso">
+                <h4>Espresso — ₹120</h4>
+                <p>Rich, bold, and beautifully balanced — a smooth shot of pure coffee perfection.</p>
+            </div>
+            <div class="card">
+                <img src="images/Americano.webp" alt="Americano">
+                <h4>Americano — ₹150</h4>
+                <p>A bold espresso mellowed with hot water for a smooth, classic cup.</p>
+            </div>
+            <div class="card">
+                <img src="images/Cappuccino.webp" alt="Cappuccino">
+                <h4>Cappuccino — ₹180</h4>
+                <p>Velvety espresso topped with airy milk foam for the perfect balance of bold and creamy.</p>
+            </div>
+            <div class="card">
+                <img src="images/Latte.webp" alt="Café Latte">
+                <h4>Café Latte — ₹190</h4>
+                <p>Smooth espresso blended with silky steamed milk for a soft, comforting sip.</p>
+            </div>
+        </div>
+
+        <h3 class="hbc">🥐LUNA BITES</h3>
+        <div class="row">
+            <div class="card">
+                <img src="images/cheesecake.jpg" alt="Luna Cheese Cigars">
+                <h4>Luna Cheese Cigars — ₹249</h4>
+                <p>Crispy pastry rolls filled with herbed cheese, served with chilli dip</p>
+            </div>
+            <div class="card">
+                <img src="images/Peri peri paneer bites.webp" alt="Peri-Peri Paneer Bites">
+                <h4>Peri-Peri Paneer Bites — ₹269</h4>
+                <p>Crispy paneer tossed in smoky peri-peri seasoning</p>
+            </div>
+            <div class="card">
+                <img src="images/Nachos.webp" alt="Loaded Nachos">
+                <h4>Loaded Nachos — ₹289</h4>
+                <p>Tortilla chips with cheese, salsa, jalapeños &amp; sour cream</p>
+            </div>
+            <div class="card">
+                <img src="images/Corn.webp" alt="Luna Crispy Corn Cups">
+                <h4>Luna Crispy Corn Cups — ₹249</h4>
+                <p>Golden crispy corn tossed with chilli, lime, herbs &amp; a creamy smoky dip</p>
+            </div>
+        </div>
+
+        <h3 class="hbc">🍰LUNA SWEETS</h3>
+        <div class="row">
+            <div class="card">
+                <img src="images/Tiramisu.webp" alt="Luna Tiramisu Cup">
+                <h4>Luna Tiramisu Cup — ₹299</h4>
+                <p>Creamy mascarpone, espresso-soaked sponge &amp; cocoa</p>
+            </div>
+            <div class="card">
+                <img src="images/Brownie.webp" alt="Chocolate Fudge Brownie">
+                <h4>Chocolate Fudge Brownie — ₹279</h4>
+                <p>Warm, rich chocolate brownie with vanilla ice cream</p>
+            </div>
+            <div class="card">
+                <img src="images/cheesecake.jpg" alt="Lotus Biscoff Cheesecake">
+                <h4>Lotus Biscoff Cheesecake — ₹299</h4>
+                <p>Creamy cheesecake with a caramelised Biscoff crust</p>
+            </div>
+            <div class="card">
+                <img src="images/Churros.webp" alt="Mini Churros">
+                <h4>Mini Churros — ₹249</h4>
+                <p>Cinnamon-sugar churros with chocolate dip</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <h1 class="hbc">About Us</h1>
+        <div class="ac">
+            <p>OUR LITTLE CORNER OF THE WORLD</p>
+            <h2>A little coffee,<br>a little moonlight.</h2>
+            <p>Welcome to Luna Socials — where good coffee meets good company.</p>
+            <p>We believe the best moments are often the simplest ones. A warm cup of coffee, laughter with your favorite people, and conversations that make you forget about time.</p>
+            <p>More than just a cafe, Luna Socials is your little escape from the everyday hustle. A space to slow down, connect, create memories, and enjoy the magic in ordinary moments.</p>
+            <p>Come for the coffee. Stay for the feeling.</p>
+        </div>
+    </section>
+
+    <!-- FIND US -->
+    <section id="find">
+        <h1>FIND US</h1>
+        <p>Xyz Colony, New Delhi<br>Delhi, 1100xx</p>
+        <h3>Contact</h3>
+        <div class="web">
+            <a href="https://www.facebook.com" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.whatsapp.com" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+            <a href="https://www.google.com" aria-label="Google"><i class="bi bi-google"></i></a>
+            <a href="https://www.instagram.com" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        </div>
+    </section>
+
+</body>
+</html>
